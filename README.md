@@ -1,6 +1,11 @@
 # Antigravity Lingua
 适用于 Windows 本地 Antigravity 客户端的离线简中补丁，已验证客户端 2.36.0。  
-从 GitHub Releases 下载便携版后，保存工作并退出客户端，双击 `Antigravity-Lingua.exe`，确认安装位置后点「一键汉化」。
+
+## 快速下载与运行
+
+[下载 Windows x64 便携版 EXE](https://github.com/Ver3ce/Antigravity-Lingua/releases/latest/download/Antigravity-Lingua.exe) · [查看全部版本和 SHA-256 校验值](https://github.com/Ver3ce/Antigravity-Lingua/releases)
+
+保存工作并退出 Antigravity，双击下载的 `Antigravity-Lingua.exe`，确认安装位置后点「一键汉化」。完成后重新打开客户端即可，无需另装 Node.js 或 Python。
 
 ## 指哪译哪
 
