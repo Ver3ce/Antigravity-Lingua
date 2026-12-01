@@ -1,0 +1,13 @@
+{
+  "Bug Report": "问题报告",
+  "Feature Request": "功能建议",
+  "Auth and Billing": "身份验证与账单",
+  "Remote Control Issue": "远程控制问题",
+  "General Feedback": "其他反馈",
+  "Describe the bug you encountered...": "请描述你遇到的问题……",
+  "Describe the feature you would like to see...": "请描述你希望添加的功能……",
+  "Describe your auth or billing issue...": "请描述你遇到的身份验证或账单问题……",
+  "Describe your Remote Control issue...": "请描述你遇到的远程控制问题……",
+  "Enter your feedback here...": "请在此填写反馈……",
+  "Please list the steps to reproduce the issue": "请列出复现此问题的步骤"
+}

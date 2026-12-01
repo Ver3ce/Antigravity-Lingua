@@ -1,0 +1,17 @@
+{
+  "Copy Project Name": "复制项目名称",
+  "Copy Workspace Name": "复制工作区名称",
+  "Project Settings": "项目设置",
+  "Workspace Settings": "工作区设置",
+  "Delete Project": "删除项目",
+  "Delete Workspace": "删除工作区",
+  "Show in File Explorer": "在文件资源管理器中显示",
+  "Switch to RTL text direction": "切换为从右向左书写",
+  "Switch to default text direction": "恢复默认文字方向",
+  "New Conversation in Project": "在项目中新建对话",
+  "New Conversation in Workspace": "在工作区中新建对话",
+  "Browser": "浏览器",
+  "Updated {#0}": "更新于 {#0}",
+  "Updated {#0}, {#1}": "更新于 {#0} {#1}",
+  "taskCount": "{#0} 个任务正在运行"
+}

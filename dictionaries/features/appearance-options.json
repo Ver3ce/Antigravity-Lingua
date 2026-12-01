@@ -1,0 +1,13 @@
+{
+  "contrast": {"Default": "默认", "Strong": "增强"},
+  "theme": {
+    "Default Light": "默认浅色",
+    "Legacy Light": "经典浅色",
+    "One Light": "One 浅色",
+    "Solarized Light": "Solarized 浅色",
+    "Default Dark": "默认深色",
+    "Legacy Dark": "经典深色",
+    "One Dark": "One 深色",
+    "Solarized Dark": "Solarized 深色"
+  }
+}

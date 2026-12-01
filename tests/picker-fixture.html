@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8"><title>补译拾取器离线测试</title>
+<style>body{font:16px 'Microsoft YaHei',sans-serif;background:#f7f8fa;color:#243746;margin:200px auto 30px;max-width:700px}main{padding:30px;border:1px solid #ccd5dc;background:white;border-radius:12px}input{padding:8px}</style>
+<main><h2>模型设置</h2><label>搜索模型 <input placeholder="Filter available models" value="Private input"></label>
+<div class="xterm">Private terminal</div><pre>Private code</pre><div data-testid="user-message-content">Private chat</div>
+<div data-testid="mode-option-developer"><i id="layout-icon"></i><div><span>Software Engineering</span></div><div>Full interface for coding, developer tools, and managing agents.</div></div>
+<button id="visible">Display options</button></main>
+<script>const module={exports:{}};</script><script src="../engine/picker.cjs"></script>
+<script>
+(async()=>{
+ const handlers={},original=window.addEventListener,attach=Element.prototype.attachShadow;
+ let shadow,signal,captured=[],res={ui:{},dynamic:{}};
+ Element.prototype.attachShadow=function(opts){shadow=attach.call(this,opts);return shadow};
+ window.addEventListener=function(k,fn,...opts){handlers[k]=fn;return original.call(this,k,fn,...opts)};
+ const E={contextBridge:{exposeInMainWorld(){}},ipcRenderer:{
+   on(k,fn){signal=fn},
+   async invoke(op,action,payload){if(action==='capture')captured.push(payload);return {overrides:res,count:captured.length}}
+ }};
+ module.exports(E,['Software Engineering','Full interface for coding, developer tools, and managing agents.','Display options','Private chat','Private code','Private terminal','Filter available models','Private input'],res);
+ await new Promise(r=>setTimeout(r,20));
+ if(shadow||handlers.keydown)throw Error('Unexpected idle launcher');
+ signal(null,'toggle');
+ const exit=[...shadow.querySelectorAll('button')].find(b=>b.textContent==='退出');
+ exit.onclick({isTrusted:true});await new Promise(r=>setTimeout(r,0));
+ if(shadow.host.isConnected)throw Error('Overlay survived exit');
+ signal(null,'toggle');
+ handlers.keydown({isTrusted:true,key:'Escape',preventDefault(){},stopImmediatePropagation(){}});
+ if(shadow.host.isConnected)throw Error('Overlay survived Escape');
+ signal(null,'toggle');
+ const send=(type,target,more={})=>handlers[type]({target,type,isTrusted:true,button:0,preventDefault(){},stopImmediatePropagation(){},...more});
+ for(const el of document.querySelectorAll('pre,.xterm,[data-testid="user-message-content"]')){
+   send('pointermove',el);send('pointerdown',el);
+   if(shadow.querySelector('select')||!shadow.querySelector('small').textContent.includes('受保护'))throw Error('Privacy filter');
+ }
+ send('pointerdown',document.querySelector('#layout-icon'));
+ const options=[...shadow.querySelectorAll('option')].map(o=>o.textContent);
+ if(options.length!==2 || !options[0].includes('Software Engineering') || !options[1].includes('Full interface'))throw Error('Layout card blank area');
+ const input=document.querySelector('input');
+ send('contextmenu',input,{button:2,altKey:true});
+ if(shadow.querySelector('select').options.length!==1||!shadow.querySelector('option').textContent.includes('placeholder'))throw Error('Editable value leaked');
+ shadow.querySelector('button:last-child'); 
+ const save=[...shadow.querySelectorAll('button')].find(b=>b.textContent==='收录待 AI 翻译');
+ save.onclick({isTrusted:true});await new Promise(r=>setTimeout(r,20));
+ if(captured.length!==1||captured[0].text!=='Filter available models')throw Error('Incorrect capture');
+ const button=document.querySelector('#visible'),node=button.firstChild;
+ res={ui:{'Display options':'显示选项','Private code':'误译','Filter available models':'筛选可用模型'},dynamic:{}};
+ signal(null,'changed');await new Promise(r=>setTimeout(r,20));
+ if(button.textContent!=='显示选项'||node!==button.firstChild||document.querySelector('pre').textContent!=='Private code'||
+    input.value!=='Private input'||input.placeholder!=='筛选可用模型')throw Error('Live update');
+ res={ui:{},dynamic:{}};signal(null,'changed');await new Promise(r=>setTimeout(r,20));
+ if(button.textContent!=='Display options')throw Error('Restore');
+ input.value="";
+ for(const el of document.querySelectorAll('.xterm,pre,[data-testid]'))el.hidden=true;
+ send('pointermove',button);send('pointerdown',button);
+ document.body.dataset.result='passed';
+})().catch(e=>document.body.dataset.result=e.message);
+</script>
